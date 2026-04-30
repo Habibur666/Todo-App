@@ -1,0 +1,264 @@
+#root {
+  min-height: 100vh;
+}
+
+.todo-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 48px 18px;
+}
+
+.todo-panel {
+  width: min(100%, 720px);
+  padding: 36px;
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.16);
+  backdrop-filter: blur(18px);
+}
+
+.todo-header {
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #0f766e;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.todo-header h1 {
+  margin: 0;
+  color: #111827;
+  font-size: 2.6rem;
+  line-height: 1.05;
+}
+
+.todo-subtitle {
+  max-width: 520px;
+  margin: 12px 0 0;
+  color: #64748b;
+  font-size: 1rem;
+}
+
+.task-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.task-form input {
+  min-width: 0;
+  border: 1px solid #d5dde8;
+  border-radius: 14px;
+  padding: 15px 16px;
+  color: #111827;
+  background: #f8fafc;
+  font: inherit;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.task-form input:focus {
+  border-color: #14b8a6;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.15);
+}
+
+.task-form button,
+.secondary-button,
+.ghost-button,
+.danger-button {
+  border: 0;
+  border-radius: 14px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.task-form button {
+  padding: 0 22px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0f766e, #14b8a6);
+  box-shadow: 0 12px 24px rgba(15, 118, 110, 0.25);
+}
+
+.task-form button:hover,
+.secondary-button:hover,
+.ghost-button:hover,
+.danger-button:hover {
+  transform: translateY(-1px);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.stats-grid div {
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  background: #f8fafc;
+}
+
+.stats-grid span {
+  display: block;
+  color: #111827;
+  font-size: 1.8rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.stats-grid p {
+  margin: 8px 0 0;
+  color: #64748b;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.list-header h2 {
+  margin: 0;
+  color: #172033;
+  font-size: 1.15rem;
+}
+
+.secondary-button {
+  padding: 10px 14px;
+  color: #0f766e;
+  background: #ccfbf1;
+}
+
+.task-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
+}
+
+.task-item > span {
+  min-width: 0;
+  color: #1f2937;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.task-item.is-done {
+  background: #f1f5f9;
+}
+
+.task-item.is-done > span {
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.ghost-button,
+.danger-button {
+  padding: 9px 12px;
+  font-size: 0.88rem;
+}
+
+.ghost-button {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.ghost-button:disabled {
+  color: #64748b;
+  background: #e2e8f0;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.danger-button {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.empty-state {
+  margin: 0;
+  padding: 22px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 18px;
+  color: #64748b;
+  background: #f8fafc;
+  text-align: center;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .todo-shell {
+    padding: 22px 12px;
+    align-items: start;
+  }
+
+  .todo-panel {
+    padding: 24px 18px;
+    border-radius: 20px;
+  }
+
+  .todo-header h1 {
+    font-size: 2rem;
+  }
+
+  .task-form,
+  .task-item {
+    grid-template-columns: 1fr;
+  }
+
+  .task-form button {
+    min-height: 50px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .list-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .task-actions {
+    width: 100%;
+  }
+
+  .task-actions button {
+    flex: 1;
+  }
+}
